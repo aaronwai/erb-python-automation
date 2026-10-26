@@ -2,18 +2,18 @@
 # pip install playwright
 # playwright install
 
-from playwright.sync_api import sync_playwright, devices
+from playwright.sync_api import sync_playwright
 
 def playwright_basic_example():
     """Playwright 基本示例"""
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        browser = p.firefox.launch(headless=False)
         context = browser.new_context(viewport={'width': 1920, 'height': 1080})
         page = context.new_page()
 
-        page.goto("https://www.google.com")
-        # Fix selector: Google search box is input[name="q"], not textarea
-        search_locator = page.locator('[name="q"]')
+        page.goto("https://www.yahoo.com")
+        # Yahoo search box is input[name="p"]
+        search_locator = page.locator('[name="p"]')
         search_locator.fill("Playwright automation")
 
         # Wrap enter press inside expect_navigation
@@ -33,7 +33,7 @@ def playwright_basic_example():
 def playwright_advanced_example():
     """Playwright 進階示例：自動登入"""
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        browser = p.firefox.launch(headless=False)
         # Explicit context
         context = browser.new_context()
         page = context.new_page()
@@ -56,7 +56,7 @@ def playwright_advanced_example():
 def playwright_api_vs_selenium():
     """Playwright 與 Selenium API 對比"""
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        browser = p.firefox.launch(headless=False)
         context = browser.new_context(viewport={'width':1920, 'height':1080})
         page = context.new_page()
 
@@ -78,8 +78,14 @@ def playwright_api_vs_selenium():
         # Playwright 獨有功能
         # 自動等待：所有操作自動等待元素就緒
         # 網絡攔截：page.route("**/*.{png,jpg,jpeg}", lambda route: route.abort())
-        # 移動端模擬（CORRECT API）：
-        # mobile_context = browser.new_context(**devices["iPhone 14"])
+        # 移動端模擬（devices 已在新版 Playwright 移除，改用手動 device 參數）：
+        # mobile_context = browser.new_context(
+        #     user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15",
+        #     viewport={"width": 390, "height": 844},
+        #     device_scale_factor=3,
+        #     is_mobile=True,
+        #     has_touch=True,
+        # )
 
         browser.close()
 
