@@ -1,0 +1,21 @@
+[
+  {
+    "user": {
+      "name": "張三",
+      "contact": {
+        "email": "zhang@example.com",
+        "phone": "91234567"
+      }
+    },
+    "orders": [
+      {
+        "id": "001",
+        "amount": 100
+      },
+      {
+        "id": "002",
+        "amount": 200
+      }
+    ]
+  }
+]

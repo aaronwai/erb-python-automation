@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "name": "Ava Chen",
+    "department": "IT",
+    "salary": 82000,
+    "email": "ava.chen@example.com",
+    "contact": {"city": "Hong Kong", "phone": "91230001"},
+    "projects": [{"name": "Portal", "status": "active"}]
+  },
+  {
+    "id": 2,
+    "name": "Liam Wong",
+    "department": "HR",
+    "salary": 45000,
+    "email": "liam.wong@example.com",
+    "contact": {"city": "Kowloon", "phone": "91230002"},
+    "projects": [{"name": "Onboarding", "status": "active"}]
+  },
+  {
+    "id": 3,
+    "name": "Olivia Patel",
+    "department": "Finance",
+    "salary": 110000,
+    "email": "olivia.patel@example.com",
+    "contact": {"city": "Central", "phone": "91230003"},
+    "projects": [{"name": "Forecast", "status": "complete"}]
+  },
+  {
+    "id": 4,
+    "name": "Noah Lee",
+    "department": "Sales",
+    "salary": 38000,
+    "email": "noah.lee@example.com",
+    "contact": {"city": "Sha Tin", "phone": "91230004"},
+    "projects": [{"name": "Retail", "status": "active"}]
+  },
+  {
+    "id": 5,
+    "name": "Emma Garcia",
+    "department": "Marketing",
+    "salary": 72000,
+    "email": "emma.garcia@example.com",
+    "contact": {"city": "Tsuen Wan", "phone": "91230005"},
+    "projects": [{"name": "Campaign", "status": "active"}]
+  },
+  {
+    "id": 6,
+    "name": "Ethan Huang",
+    "department": "IT",
+    "salary": 105000,
+    "email": "ethan.huang@example.com",
+    "contact": {"city": "Wan Chai", "phone": "91230006"},
+    "projects": [{"name": "Security", "status": "active"}]
+  },
+  {
+    "id": 7,
+    "name": "Sophia Kim",
+    "department": "HR",
+    "salary": 66000,
+    "email": "sophia.kim@example.com",
+    "contact": {"city": "Tuen Mun", "phone": "91230007"},
+    "projects": [{"name": "Hiring", "status": "complete"}]
+  },
+  {
+    "id": 8,
+    "name": "Lucas Smith",
+    "department": "Finance",
+    "salary": 145000,
+    "email": "lucas.smith@example.com",
+    "contact": {"city": "Causeway Bay", "phone": "91230008"},
+    "projects": [{"name": "Audit", "status": "active"}]
+  },
+  {
+    "id": 9,
+    "name": "Isabella Brown",
+    "department": "Sales",
+    "salary": 69000,
+    "email": "isabella.brown@example.com",
+    "contact": {"city": "Yuen Long", "phone": "91230009"},
+    "projects": [{"name": "Retail", "status": "active"}]
+  },
+  {
+    "id": 10,
+    "name": "Mason Davis",
+    "department": "Marketing",
+    "salary": 40000,
+    "email": "mason.davis@example.com",
+    "contact": {"city": "North Point", "phone": "91230010"},
+    "projects": [{"name": "Newsletter", "status": "complete"}]
+  },
+  {
+    "id": 11,
+    "name": "Mia Wilson",
+    "department": "IT",
+    "salary": 42000,
+    "email": "mia.wilson@example.com",
+    "contact": {"city": "Kowloon City", "phone": "91230011"},
+    "projects": [{"name": "Inventory", "status": "active"}]
+  },
+  {
+    "id": 12,
+    "name": "James Taylor",
+    "department": "HR",
+    "salary": 78000,
+    "email": "james.taylor@example.com",
+    "contact": {"city": "Tai Po", "phone": "91230012"},
+    "projects": [{"name": "Training", "status": "active"}]
+  },
+  {
+    "id": 13,
+    "name": "Amelia Anderson",
+    "department": "Finance",
+    "salary": 95000,
+    "email": "amelia.anderson@example.com",
+    "contact": {"city": "Aberdeen", "phone": "91230013"},
+    "projects": [{"name": "Forecast", "status": "active"}]
+  },
+  {
+    "id": 14,
+    "name": "Benjamin Thomas",
+    "department": "Sales",
+    "salary": 88000,
+    "email": "benjamin.thomas@example.com",
+    "contact": {"city": "Mong Kok", "phone": "91230014"},
+    "projects": [{"name": "Enterprise", "status": "active"}]
+  },
+  {
+    "id": 15,
+    "name": "Charlotte Jackson",
+    "department": "Marketing",
+    "salary": 120000,
+    "email": "charlotte.jackson@example.com",
+    "contact": {"city": "Stanley", "phone": "91230015"},
+    "projects": [{"name": "Campaign", "status": "complete"}]
+  },
+  {
+    "id": 16,
+    "name": "Henry Martin",
+    "department": "IT",
+    "salary": 51000,
+    "email": "henry.martin@example.com",
+    "contact": {"city": "Sai Kung", "phone": "91230016"},
+    "projects": [{"name": "Portal", "status": "active"}]
+  },
+  {
+    "id": 17,
+    "name": "Evelyn Clark",
+    "department": "HR",
+    "salary": 47000,
+    "email": "evelyn.clark@example.com",
+    "contact": {"city": "Kwun Tong", "phone": "91230017"},
+    "projects": [{"name": "Onboarding", "status": "active"}]
+  },
+  {
+    "id": 18,
+    "name": "Alexander Lewis",
+    "department": "Finance",
+    "salary": 60000,
+    "email": "alexander.lewis@example.com",
+    "contact": {"city": "Tsim Sha Tsui", "phone": "91230018"},
+    "projects": [{"name": "Audit", "status": "complete"}]
+  },
+  {
+    "id": 19,
+    "name": "Harper Robinson",
+    "department": "Sales",
+    "salary": 130000,
+    "email": "harper.robinson@example.com",
+    "contact": {"city": "Central", "phone": "91230019"},
+    "projects": [{"name": "Enterprise", "status": "active"}]
+  },
+  {
+    "id": 20,
+    "name": "Daniel Walker",
+    "department": "Marketing",
+    "salary": 90000,
+    "email": "daniel.walker@example.com",
+    "contact": {"city": "Sheung Wan", "phone": "91230020"},
+    "projects": [{"name": "Newsletter", "status": "active"}]
+  }
+]

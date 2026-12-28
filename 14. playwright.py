@@ -4,11 +4,12 @@
 
 from playwright.sync_api import sync_playwright
 
+
 def playwright_basic_example():
     """Playwright 基本示例"""
     with sync_playwright() as p:
         browser = p.firefox.launch(headless=False)
-        context = browser.new_context(viewport={'width': 1920, 'height': 1080})
+        context = browser.new_context(viewport={"width": 1920, "height": 1080})
         page = context.new_page()
 
         page.goto("https://www.yahoo.com")
@@ -29,6 +30,7 @@ def playwright_basic_example():
             print(result.inner_text())
 
         browser.close()
+
 
 def playwright_advanced_example():
     """Playwright 進階示例：自動登入"""
@@ -53,13 +55,14 @@ def playwright_advanced_example():
         context.storage_state(path="auth_state.json")
         browser.close()
 
+
 def playwright_api_vs_selenium():
     """Playwright 與 Selenium API 對比"""
     with sync_playwright() as p:
         browser = p.firefox.launch(headless=False)
-        context = browser.new_context(viewport={'width':1920, 'height':1080})
+        context = browser.new_context(viewport={"width": 1920, "height": 1080})
         page = context.new_page()
-
+        page.wait_for_timeout(5000)
         # === 元素定位 ===
         # Selenium: driver.find_element(By.ID, "id")
         # Playwright: page.locator("#id")
@@ -88,6 +91,7 @@ def playwright_api_vs_selenium():
         # )
 
         browser.close()
+
 
 if __name__ == "__main__":
     playwright_basic_example()

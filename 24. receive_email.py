@@ -4,6 +4,7 @@ from email.header import decode_header
 from pathlib import Path
 import re
 
+
 class EmailReceiver:
     """郵件接收與處理類"""
 
@@ -28,7 +29,7 @@ class EmailReceiver:
     def select_folder(self, folder="INBOX"):
         """選擇文件夾"""
         status, messages = self.mail.select(folder)
-        if status == 'OK':
+        if status == "OK":
             print(f"已選擇文件夾: {folder}")
             return int(messages[0])
         else:
@@ -39,7 +40,7 @@ class EmailReceiver:
         total = self.select_folder(folder)
 
         # 搜索未讀郵件
-        _, message_numbers = self.mail.search(None, 'UNSEEN')
+        _, message_numbers = self.mail.search(None, "UNSEEN")
 
         email_ids = message_numbers[0].split()
         if limit:
@@ -47,12 +48,12 @@ class EmailReceiver:
 
         emails = []
         for num in email_ids:
-            _, msg_data = self.mail.fetch(num, '(RFC822)')
+            _, msg_data = self.mail.fetch(num, "(RFC822)")
             email_body = msg_data[0][1]
             email_message = email.message_from_bytes(email_body)
 
             email_info = self._parse_email(email_message)
-            email_info['id'] = num.decode()
+            email_info["id"] = num.decode()
             emails.append(email_info)
 
         print(f"獲取 {len(emails)} 封未讀郵件")
@@ -68,33 +69,39 @@ class EmailReceiver:
                 {'subject': '關鍵字'}
                 {'since': '01-Jan-2024'}
                 {'before': '31-Jan-2024'}
+                {'unseen': True}
         """
         self.select_folder(folder)
 
         # 構建搜索條件
+        criteria = criteria or {}
         search_args = []
         for key, value in criteria.items():
-            if key == 'from':
-                search_args.extend(['FROM', value])
-            elif key == 'subject':
-                search_args.extend(['SUBJECT', value])
-            elif key == 'since':
-                search_args.extend(['SINCE', value])
-            elif key == 'before':
-                search_args.extend(['BEFORE', value])
-            elif key == 'unseen':
-                search_args.append('UNSEEN')
+            if key == "from" and value:
+                search_args.extend(["FROM", value])
+            elif key == "subject" and value:
+                search_args.extend(["SUBJECT", value])
+            elif key == "since" and value:
+                search_args.extend(["SINCE", value])
+            elif key == "before" and value:
+                search_args.extend(["BEFORE", value])
+            elif key == "unseen" and value:
+                search_args.append("UNSEEN")
+
+        # SEARCH 至少需要一個條件，無條件時預設返回全部郵件
+        if not search_args:
+            search_args = ["ALL"]
 
         _, message_numbers = self.mail.search(None, *search_args)
 
         emails = []
         for num in message_numbers[0].split():
-            _, msg_data = self.mail.fetch(num, '(RFC822)')
+            _, msg_data = self.mail.fetch(num, "(RFC822)")
             email_body = msg_data[0][1]
             email_message = email.message_from_bytes(email_body)
 
             email_info = self._parse_email(email_message)
-            email_info['id'] = num.decode()
+            email_info["id"] = num.decode()
             emails.append(email_info)
 
         return emails
@@ -102,16 +109,16 @@ class EmailReceiver:
     def _parse_email(self, email_message):
         """解析郵件內容"""
         # 解析主旨
-        subject = self._decode_header(email_message['Subject'])
+        subject = self._decode_header(email_message["Subject"])
 
         # 解析發件人
-        from_addr = self._parse_address(email_message['From'])
+        from_addr = self._parse_address(email_message["From"] or "")
 
         # 解析收件人
-        to_addr = self._parse_address(email_message['To'])
+        to_addr = self._parse_address(email_message["To"] or "")
 
         # 解析日期
-        date = email_message['Date']
+        date = email_message["Date"]
 
         # 解析內容
         body_text = ""
@@ -123,32 +130,43 @@ class EmailReceiver:
                 content_type = part.get_content_type()
                 content_disposition = str(part.get("Content-Disposition"))
 
-                if content_type == "text/plain" and "attachment" not in content_disposition:
+                if (
+                    content_type == "text/plain"
+                    and "attachment" not in content_disposition
+                ):
                     body_text = self._get_payload(part)
 
-                elif content_type == "text/html" and "attachment" not in content_disposition:
+                elif (
+                    content_type == "text/html"
+                    and "attachment" not in content_disposition
+                ):
                     body_html = self._get_payload(part)
 
-                elif "attachment" in content_disposition or "filename" in content_disposition:
+                elif (
+                    "attachment" in content_disposition
+                    or "filename" in content_disposition
+                ):
                     filename = part.get_filename()
                     if filename:
-                        attachments.append({
-                            'filename': self._decode_header(filename),
-                            'content_type': content_type,
-                            'data': part.get_payload(decode=True)
-                        })
+                        attachments.append(
+                            {
+                                "filename": self._decode_header(filename),
+                                "content_type": content_type,
+                                "data": part.get_payload(decode=True),
+                            }
+                        )
         else:
             body_text = self._get_payload(email_message)
 
         return {
-            'subject': subject,
-            'from': from_addr,
-            'to': to_addr,
-            'date': date,
-            'body_text': body_text,
-            'body_html': body_html,
-            'attachments': attachments,
-            'headers': dict(email_message.items())
+            "subject": subject,
+            "from": from_addr,
+            "to": to_addr,
+            "date": date,
+            "body_text": body_text,
+            "body_html": body_html,
+            "attachments": attachments,
+            "headers": dict(email_message.items()),
         }
 
     def _decode_header(self, header_value):
@@ -161,7 +179,7 @@ class EmailReceiver:
 
         for part, charset in decoded_parts:
             if isinstance(part, bytes):
-                result.append(part.decode(charset or 'utf-8', errors='replace'))
+                result.append(part.decode(charset or "utf-8", errors="replace"))
             else:
                 result.append(part)
 
@@ -170,18 +188,19 @@ class EmailReceiver:
     def _parse_address(self, address_str):
         """解析郵件地址"""
         from email.utils import parseaddr
+
+        if not address_str:
+            return {"name": "", "email": ""}
+
         name, addr = parseaddr(address_str)
-        return {
-            'name': self._decode_header(name),
-            'email': addr
-        }
+        return {"name": self._decode_header(name), "email": addr}
 
     def _get_payload(self, part):
         """獲取郵件內容"""
         payload = part.get_payload(decode=True)
         if payload:
-            charset = part.get_content_charset() or 'utf-8'
-            return payload.decode(charset, errors='replace')
+            charset = part.get_content_charset() or "utf-8"
+            return payload.decode(charset, errors="replace")
         return ""
 
     def download_attachments(self, email_info, download_dir="attachments"):
@@ -191,9 +210,12 @@ class EmailReceiver:
 
         saved_files = []
 
-        for attachment in email_info['attachments']:
+        for attachment in email_info["attachments"]:
             # 清理文件名
-            filename = re.sub(r'[\\/:*?"<>|]', '_', attachment['filename'])
+            orig_filename = attachment.get("filename") or ""
+            filename = re.sub(r'[\\/:*?"<>|]', "_", orig_filename) or "attachment"
+            data = attachment.get("data") or b""
+
             file_path = download_path / filename
 
             # 處理重名
@@ -204,14 +226,16 @@ class EmailReceiver:
                 file_path = download_path / f"{stem}_{counter}{original_path.suffix}"
                 counter += 1
 
-            with open(file_path, 'wb') as f:
-                f.write(attachment['data'])
+            with open(file_path, "wb") as f:
+                f.write(data)
 
-            saved_files.append({
-                'filename': attachment['filename'],
-                'path': file_path,
-                'size': len(attachment['data'])
-            })
+            saved_files.append(
+                {
+                    "filename": orig_filename,
+                    "path": file_path,
+                    "size": len(data),
+                }
+            )
 
             print(f"附件已下載: {file_path}")
 
@@ -219,7 +243,7 @@ class EmailReceiver:
 
     def mark_as_read(self, email_id):
         """標記郵件為已讀"""
-        self.mail.store(email_id.encode(), '+FLAGS', '\\Seen')
+        self.mail.store(email_id.encode(), "+FLAGS", "\\Seen")
         print(f"已標記為已讀: {email_id}")
 
     def move_to_folder(self, email_id, target_folder):
@@ -227,12 +251,12 @@ class EmailReceiver:
         # 複製到目標文件夾
         self.mail.copy(email_id.encode(), target_folder)
         # 標記為刪除（從原文件夾移除）
-        self.mail.store(email_id.encode(), '+FLAGS', '\\Deleted')
+        self.mail.store(email_id.encode(), "+FLAGS", "\\Deleted")
         print(f"已移動到: {target_folder}")
 
     def delete_email(self, email_id):
         """刪除郵件"""
-        self.mail.store(email_id.encode(), '+FLAGS', '\\Deleted')
+        self.mail.store(email_id.encode(), "+FLAGS", "\\Deleted")
         self.mail.expunge()
         print(f"已刪除郵件: {email_id}")
 
@@ -243,12 +267,13 @@ class EmailReceiver:
             self.mail.logout()
             print("郵箱連接已關閉")
 
+
 # 使用示例
 if __name__ == "__main__":
     receiver = EmailReceiver(
         imap_server="imap.gmail.com",
-        username="your_email@gmail.com",
-        password="your_app_password"
+        username="home.lung.wai@gmail.com",
+        password="fsroccauqytzhsph",
     )
 
     receiver.connect()
@@ -260,25 +285,24 @@ if __name__ == "__main__":
     unread_emails = receiver.fetch_unread_emails(limit=10)
 
     for email_info in unread_emails:
-        print(f"\n{'='*50}")
+        print(f"\n{'=' * 50}")
         print(f"主旨: {email_info['subject']}")
         print(f"發件人: {email_info['from']['name']} <{email_info['from']['email']}>")
         print(f"日期: {email_info['date']}")
         print(f"附件數: {len(email_info['attachments'])}")
 
         # 自動下載附件
-        if email_info['attachments']:
+        if email_info["attachments"]:
             files = receiver.download_attachments(
-                email_info,
-                "downloads/email_attachments"
+                email_info, "downloads/email_attachments"
             )
             print(f"已下載 {len(files)} 個附件")
 
         # 根據條件移動郵件
-        if "發票" in email_info['subject']:
-            receiver.move_to_folder(email_info['id'], "Invoices")
-        elif "報告" in email_info['subject']:
+        if "發票" in email_info["subject"]:
+            receiver.move_to_folder(email_info["id"], "Invoices")
+        elif "報告" in email_info["subject"]:
             receiver.download_attachments(email_info, "reports/downloads")
-            receiver.mark_as_read(email_info['id'])
+            receiver.mark_as_read(email_info["id"])
 
     receiver.disconnect()

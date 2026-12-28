@@ -1,0 +1,88 @@
+============================================================
+數據分析報告
+============================================================
+數據形狀: 20 行 × 9 列
+內存佔用: 0.01 MB
+
+欄位列表:
+  - OrderID: str (缺失: 0, 0.0%)
+  - Date: str (缺失: 0, 0.0%)
+  - Region: str (缺失: 0, 0.0%)
+  - Product: str (缺失: 0, 0.0%)
+  - Category: str (缺失: 0, 0.0%)
+  - Salesperson: str (缺失: 0, 0.0%)
+  - Quantity: int64 (缺失: 0, 0.0%)
+  - UnitPrice: int64 (缺失: 0, 0.0%)
+  - Revenue: int64 (缺失: 0, 0.0%)
+
+數值型欄位統計:
+  Quantity:
+    mean: 5.15
+    median: 4.00
+    std: 3.72
+    min: 1.00
+    max: 15.00
+    q25: 2.75
+    q75: 6.25
+  UnitPrice:
+    mean: 321.50
+    median: 80.00
+    std: 457.72
+    min: 25.00
+    max: 1200.00
+    q25: 45.00
+    q75: 250.00
+  Revenue:
+    mean: 793.00
+    median: 367.50
+    std: 930.42
+    min: 225.00
+    max: 3600.00
+    q25: 265.00
+    q75: 812.50
+
+類別型欄位統計:
+  OrderID:
+    唯一值: 20
+    最常見:
+      ORD-0001: 1
+      ORD-0002: 1
+      ORD-0003: 1
+      ORD-0004: 1
+      ORD-0005: 1
+  Date:
+    唯一值: 20
+    最常見:
+      2024-01-05: 1
+      2024-01-08: 1
+      2024-01-12: 1
+      2024-01-15: 1
+      2024-01-20: 1
+  Region:
+    唯一值: 4
+    最常見:
+      North: 5
+      South: 5
+      East: 5
+      West: 5
+  Product:
+    唯一值: 6
+    最常見:
+      Laptop: 4
+      Monitor: 4
+      Keyboard: 3
+      Mouse: 3
+      Headphones: 3
+  Category:
+    唯一值: 2
+    最常見:
+      Electronics: 11
+      Accessories: 9
+  Salesperson:
+    唯一值: 5
+    最常見:
+      Alice: 4
+      Bob: 4
+      Carol: 4
+      David: 4
+      Eva: 4

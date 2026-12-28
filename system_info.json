@@ -1,0 +1,663 @@
+{
+  "basic": {
+    "os": "Darwin",
+    "os_version": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:05:48 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6041",
+    "os_release": "27.0.0",
+    "architecture": "64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "hostname": "MacBook-Pro-5.local",
+    "python_version": "3.14.8",
+    "python_executable": "/Users/lungwai/.virtualenvs/automation/bin/python"
+  },
+  "cpu": {
+    "physical_cores": 14,
+    "total_cores": 14,
+    "current_frequency_mhz": 4,
+    "max_frequency_mhz": 4,
+    "min_frequency_mhz": 1,
+    "cpu_percent_per_core": [
+      76.0,
+      80.0,
+      78.4,
+      70.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      14.0,
+      14.0,
+      36.0,
+      12.0,
+      31.4
+    ],
+    "total_cpu_percent": 29.7,
+    "cpu_times": {
+      "user": 10863.27,
+      "nice": 0.0,
+      "system": 3589.28,
+      "idle": 36677.57
+    }
+  },
+  "memory": {
+    "virtual": {
+      "total_gb": 36.0,
+      "available_gb": 11.75,
+      "used_gb": 15.08,
+      "free_gb": 0.95,
+      "percent": 67.4,
+      "cached_gb": 0.0
+    },
+    "swap": {
+      "total_gb": 0.0,
+      "used_gb": 0.0,
+      "free_gb": 0.0,
+      "percent": 0.0
+    }
+  },
+  "disk": {
+    "partitions": [
+      {
+        "device": "/dev/disk5s2s1",
+        "mountpoint": "/",
+        "fstype": "apfs",
+        "opts": "ro,local,rootfs,dovolfs,journaled,multilabel",
+        "total_gb": 3815.25,
+        "used_gb": 12.72,
+        "free_gb": 1417.43,
+        "percent": 0.9
+      },
+      {
+        "device": "/dev/disk5s6",
+        "mountpoint": "/System/Volumes/VM",
+        "fstype": "apfs",
+        "opts": "rw,noexec,local,dovolfs,dontbrowse,journaled,multilabel,noatime",
+        "total_gb": 3815.25,
+        "used_gb": 0.0,
+        "free_gb": 1417.43,
+        "percent": 0.0
+      },
+      {
+        "device": "/dev/disk5s4",
+        "mountpoint": "/System/Volumes/Preboot",
+        "fstype": "apfs",
+        "opts": "rw,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 3815.25,
+        "used_gb": 14.79,
+        "free_gb": 1417.43,
+        "percent": 1.0
+      },
+      {
+        "device": "/dev/disk5s3",
+        "mountpoint": "/System/Volumes/Update",
+        "fstype": "apfs",
+        "opts": "rw,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 3815.25,
+        "used_gb": 0.0,
+        "free_gb": 1417.43,
+        "percent": 0.0
+      },
+      {
+        "device": "/dev/disk1s2",
+        "mountpoint": "/System/Volumes/xarts",
+        "fstype": "apfs",
+        "opts": "rw,noexec,local,dovolfs,dontbrowse,journaled,multilabel,noatime",
+        "total_gb": 0.49,
+        "used_gb": 0.01,
+        "free_gb": 0.33,
+        "percent": 1.7
+      },
+      {
+        "device": "/dev/disk1s1",
+        "mountpoint": "/System/Volumes/iSCPreboot",
+        "fstype": "apfs",
+        "opts": "rw,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 0.49,
+        "used_gb": 0.07,
+        "free_gb": 0.33,
+        "percent": 17.8
+      },
+      {
+        "device": "/dev/disk1s3",
+        "mountpoint": "/System/Volumes/Hardware",
+        "fstype": "apfs",
+        "opts": "rw,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 0.49,
+        "used_gb": 0.01,
+        "free_gb": 0.33,
+        "percent": 2.2
+      },
+      {
+        "device": "/dev/disk5s1",
+        "mountpoint": "/System/Volumes/Data",
+        "fstype": "apfs",
+        "opts": "rw,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 3815.25,
+        "used_gb": 2368.49,
+        "free_gb": 1417.43,
+        "percent": 62.6
+      },
+      {
+        "device": "/dev/disk3s1",
+        "mountpoint": "/Volumes/Macintosh HD",
+        "fstype": "apfs",
+        "opts": "ro,local,dovolfs,journaled,multilabel",
+        "total_gb": 926.35,
+        "used_gb": 12.72,
+        "free_gb": 876.14,
+        "percent": 1.4
+      },
+      {
+        "device": "/dev/disk8s1",
+        "mountpoint": "/System/Library/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/33cbb974b0dd86c233c70c3e5ff35b15ca901585.asset/.AssetData",
+        "fstype": "apfs",
+        "opts": "ro,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 0.54,
+        "used_gb": 0.52,
+        "free_gb": 0.02,
+        "percent": 95.8
+      },
+      {
+        "device": "/dev/disk3s4",
+        "mountpoint": "/Volumes/tmp-mount-9G6MLG",
+        "fstype": "apfs",
+        "opts": "rw,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 926.35,
+        "used_gb": 0.08,
+        "free_gb": 876.14,
+        "percent": 0.0
+      },
+      {
+        "device": "/dev/disk5s5",
+        "mountpoint": "/Volumes/Recovery",
+        "fstype": "apfs",
+        "opts": "rw,nosuid,local,dovolfs,dontbrowse,ignore-ownership,journaled,multilabel",
+        "total_gb": 3815.25,
+        "used_gb": 1.37,
+        "free_gb": 1417.43,
+        "percent": 0.1
+      },
+      {
+        "device": "/dev/disk10s1",
+        "mountpoint": "/System/Library/AssetsV2/com_apple_MobileAsset_UAF_Photos_SpatialPhotosRelive/purpose_auto/28aaffdc148bbf6cd7dbc27c2b30d781eb8535a6.asset/.AssetData",
+        "fstype": "apfs",
+        "opts": "ro,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 0.38,
+        "used_gb": 0.36,
+        "free_gb": 0.02,
+        "percent": 95.9
+      },
+      {
+        "device": "/dev/disk12s1",
+        "mountpoint": "/System/Library/AssetsV2/com_apple_MobileAsset_UAF_Speech_AutomaticSpeechRecognition/purpose_auto/c17a66457c38c868cbbd8c16086c70e9d8f18a32.asset/.AssetData",
+        "fstype": "apfs",
+        "opts": "ro,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 0.22,
+        "used_gb": 0.21,
+        "free_gb": 0.01,
+        "percent": 94.7
+      },
+      {
+        "device": "/dev/disk14s1",
+        "mountpoint": "/System/Library/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/e8c2ea27866e48d7e2cf3768089798bae330694e.asset/.AssetData",
+        "fstype": "apfs",
+        "opts": "ro,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 0.03,
+        "used_gb": 0.02,
+        "free_gb": 0.0,
+        "percent": 87.5
+      },
+      {
+        "device": "/dev/disk16s1",
+        "mountpoint": "/System/Library/AssetsV2/com_apple_MobileAsset_UAF_Photos_SpatialPhotosRelive/purpose_auto/0733d09213d6b19e5da80e23b128af781a146ca1.asset/.AssetData",
+        "fstype": "apfs",
+        "opts": "ro,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 0.03,
+        "used_gb": 0.02,
+        "free_gb": 0.0,
+        "percent": 85.1
+      },
+      {
+        "device": "/dev/disk18s1",
+        "mountpoint": "/System/Library/AssetsV2/com_apple_MobileAsset_UAF_Speech_AutomaticSpeechRecognition/purpose_auto/dd77665c4f800db4267ecf350def14fe609ca5f7.asset/.AssetData",
+        "fstype": "apfs",
+        "opts": "ro,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 0.18,
+        "used_gb": 0.17,
+        "free_gb": 0.01,
+        "percent": 94.6
+      },
+      {
+        "device": "/dev/disk20s1",
+        "mountpoint": "/System/Library/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/b9af5b97a8e33df9e7fbcf40bbbc0670377387cf.asset/.AssetData",
+        "fstype": "apfs",
+        "opts": "ro,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 0.63,
+        "used_gb": 0.61,
+        "free_gb": 0.03,
+        "percent": 95.8
+      },
+      {
+        "device": "/dev/disk22s1",
+        "mountpoint": "/System/Library/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/6cc109391d99a8b8982fe5c3cc986d92f58c5864.asset/.AssetData",
+        "fstype": "apfs",
+        "opts": "ro,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 0.04,
+        "used_gb": 0.03,
+        "free_gb": 0.01,
+        "percent": 86.5
+      },
+      {
+        "device": "/dev/disk24s1",
+        "mountpoint": "/System/Library/AssetsV2/com_apple_MobileAsset_PKITrustStore/purpose_auto/d1b36c40ecf011c1a2dfeacc93215881ad4cf525.asset/.AssetData",
+        "fstype": "apfs",
+        "opts": "ro,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 0.01,
+        "used_gb": 0.0,
+        "free_gb": 0.0,
+        "percent": 40.2
+      },
+      {
+        "device": "/dev/disk6s1",
+        "mountpoint": "/Volumes/frontend",
+        "fstype": "exfat",
+        "opts": "rw,nosuid,local,ignore-ownership,noatime",
+        "total_gb": 476.65,
+        "used_gb": 460.71,
+        "free_gb": 15.95,
+        "percent": 96.7
+      },
+      {
+        "device": "/dev/disk3s5",
+        "mountpoint": "/Volumes/Data",
+        "fstype": "apfs",
+        "opts": "rw,local,dovolfs,dontbrowse,journaled,multilabel",
+        "total_gb": 926.35,
+        "used_gb": 25.58,
+        "free_gb": 876.14,
+        "percent": 2.8
+      }
+    ],
+    "io_counters": {
+      "read_count": 17863369,
+      "write_count": 918814,
+      "read_bytes_gb": 192.55,
+      "write_bytes_gb": 18.83,
+      "read_time": 3039568,
+      "write_time": 224245
+    }
+  },
+  "network": {
+    "io_counters": {
+      "bytes_sent_mb": 178.72,
+      "bytes_recv_mb": 2377.18,
+      "packets_sent": 787611,
+      "packets_recv": 2318869,
+      "errin": 0,
+      "errout": 0
+    },
+    "interfaces": {
+      "lo0": [
+        {
+          "family_code": 2,
+          "family_name": "IPv4",
+          "address": "127.0.0.1",
+          "netmask": "255.0.0.0",
+          "broadcast": null
+        },
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "::1",
+          "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+          "broadcast": null
+        },
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::1%lo0",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "en0": [
+        {
+          "family_code": 2,
+          "family_name": "IPv4",
+          "address": "192.168.1.131",
+          "netmask": "255.255.255.0",
+          "broadcast": "192.168.1.255"
+        },
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "2a:13:a1:98:98:30",
+          "netmask": null,
+          "broadcast": null
+        },
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::c14:e685:8fd8:c654%en0",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "bridge100": [
+        {
+          "family_code": 2,
+          "family_name": "IPv4",
+          "address": "10.211.55.2",
+          "netmask": "255.255.255.0",
+          "broadcast": "10.211.55.255"
+        },
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "72:8c:f2:aa:c6:64",
+          "netmask": null,
+          "broadcast": null
+        },
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::708c:f2ff:feaa:c664%bridge100",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        },
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fdb2:2c26:f4e4::1",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "bridge101": [
+        {
+          "family_code": 2,
+          "family_name": "IPv4",
+          "address": "10.37.129.2",
+          "netmask": "255.255.255.0",
+          "broadcast": "10.37.129.255"
+        },
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "72:8c:f2:aa:c6:65",
+          "netmask": null,
+          "broadcast": null
+        },
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::708c:f2ff:feaa:c665%bridge101",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        },
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fdb2:2c26:f4e4:1::1",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "anpi1": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "b2:b3:8a:fc:61:04",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "anpi0": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "b2:b3:8a:fc:61:03",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "anpi2": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "b2:b3:8a:fc:61:05",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "en4": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "b2:b3:8a:fc:61:e3",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "en5": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "b2:b3:8a:fc:61:e4",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "en6": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "b2:b3:8a:fc:61:e5",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "en1": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "36:ae:84:d7:03:40",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "en2": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "36:ae:84:d7:03:44",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "en3": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "36:ae:84:d7:03:48",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "ap1": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "42:33:c1:74:55:56",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "bridge0": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "36:ae:84:d7:03:40",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "awdl0": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "36:99:1c:a7:d0:d2",
+          "netmask": null,
+          "broadcast": null
+        },
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::3499:1cff:fea7:d0d2%awdl0",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "llw0": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "36:99:1c:a7:d0:d2",
+          "netmask": null,
+          "broadcast": null
+        },
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::3499:1cff:fea7:d0d2%llw0",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "nan0": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "6a:06:c3:9d:8c:33",
+          "netmask": null,
+          "broadcast": null
+        },
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::6806:c3ff:fe9d:8c33%nan0",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "vmenet0": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "5e:11:6c:a0:ee:cd",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "vmenet1": [
+        {
+          "family_code": 18,
+          "family_name": "18",
+          "address": "ba:58:f1:90:a8:55",
+          "netmask": null,
+          "broadcast": null
+        }
+      ],
+      "utun0": [
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::1513:a003:d453:d533%utun0",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "utun1": [
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::2ca0:f49b:7258:7999%utun1",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "utun2": [
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::f97c:a133:dd55:d1fc%utun2",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "utun3": [
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::ce81:b1c:bd2c:69e%utun3",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "utun4": [
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::4f42:69d6:c661:bc7b%utun4",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "utun5": [
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::67df:6fdb:1f93:1eb1%utun5",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "utun6": [
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::e761:b5d8:6469:3ee2%utun6",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ],
+      "utun7": [
+        {
+          "family_code": 30,
+          "family_name": "30",
+          "address": "fe80::3ac6:3c9a:a7f8:b663%utun7",
+          "netmask": "ffff:ffff:ffff:ffff::",
+          "broadcast": null
+        }
+      ]
+    }
+  },
+  "boot_time": {
+    "boot_time": "2026-11-04T09:49:11",
+    "uptime_seconds": 3657,
+    "uptime_readable": "1:00:57"
+  },
+  "generated_at": "2026-11-04T10:50:08.161846",
+  "alerts": [
+    "⚠️ 磁碟 /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/33cbb974b0dd86c233c70c3e5ff35b15ca901585.asset/.AssetData 使用率過高: 95.8%",
+    "⚠️ 磁碟 /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Photos_SpatialPhotosRelive/purpose_auto/28aaffdc148bbf6cd7dbc27c2b30d781eb8535a6.asset/.AssetData 使用率過高: 95.9%",
+    "⚠️ 磁碟 /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Speech_AutomaticSpeechRecognition/purpose_auto/c17a66457c38c868cbbd8c16086c70e9d8f18a32.asset/.AssetData 使用率過高: 94.7%",
+    "⚠️ 磁碟 /System/Library/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/e8c2ea27866e48d7e2cf3768089798bae330694e.asset/.AssetData 使用率過高: 87.5%",
+    "⚠️ 磁碟 /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Photos_SpatialPhotosRelive/purpose_auto/0733d09213d6b19e5da80e23b128af781a146ca1.asset/.AssetData 使用率過高: 85.1%",
+    "⚠️ 磁碟 /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Speech_AutomaticSpeechRecognition/purpose_auto/dd77665c4f800db4267ecf350def14fe609ca5f7.asset/.AssetData 使用率過高: 94.6%",
+    "⚠️ 磁碟 /System/Library/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/b9af5b97a8e33df9e7fbcf40bbbc0670377387cf.asset/.AssetData 使用率過高: 95.8%",
+    "⚠️ 磁碟 /System/Library/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/6cc109391d99a8b8982fe5c3cc986d92f58c5864.asset/.AssetData 使用率過高: 86.5%",
+    "⚠️ 磁碟 /Volumes/frontend 使用率過高: 96.7%"
+  ]
+}

@@ -1,63 +1,61 @@
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-import time
+import os
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from google_auth_oauthlib.flow import InstalledAppFlow
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 
-# -------------------------- CONFIG --------------------------
-SENDER_EMAIL = "evanade.ss@gmail.com"  # the junk sender you want to delete
-SEARCH_QUERY = f"from:{SENDER_EMAIL} in:inbox"
-# ------------------------------------------------------------
+SCOPES = ["https://www.googleapis.com/auth/gmail.modify"]
 
-chrome_options = Options()
-# Try to reduce bot detection (not guaranteed to bypass Google)
-chrome_options.add_argument("--start-maximized")
-chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
-chrome_options.add_experimental_option("useAutomationExtension", False)
+def get_gmail_service():
+    creds = None
+    if os.path.exists("token.json"):
+        creds = Credentials.from_authorized_user_file("token.json", SCOPES)
+    if not creds or not creds.valid:
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+        else:
+            flow = InstalledAppFlow.from_client_secrets_file("credentials.json", SCOPES)
+            creds = flow.run_local_server(port=0)
+        with open("token.json", "w") as token:
+            token.write(creds.to_json())
+    return build("gmail", "v1", credentials=creds)
 
-driver = webdriver.Chrome(options=chrome_options)
-wait = WebDriverWait(driver, 15)
+def trash_emails_by_sender_name():
+    service = get_gmail_service()
 
-try:
-    driver.get("https://mail.google.com")
-    print("👉 Please log in manually in the browser window, then press ENTER here after login...")
-    input()  # pause for you to finish Google login / 2FA manually
+    # Prompt user input
+    sender_name = input("Enter the sender name / email to delete from inbox: ").strip()
+    if not sender_name:
+        print("No sender name entered. Exit.")
+        return
 
-    # Locate Gmail search box
-    search_box = wait.until(EC.presence_of_element_located((By.NAME, "q")))
-    search_box.clear()
-    search_box.send_keys(SEARCH_QUERY)
-    search_box.send_keys(Keys.ENTER)
-    time.sleep(3)
+    # Gmail search syntax: in:inbox from:"sender name"
+    query = f'in:inbox from:"{sender_name}"'
+    print(f"\nSearching with query: {query}")
 
-    # Click the master checkbox to select all on current page
-    select_all_checkbox = wait.until(
-        EC.element_to_be_clickable((By.CSS_SELECTOR, "div[role='button'][aria-label='Select all']"))
-    )
-    select_all_checkbox.click()
-    time.sleep(2)
-
-    # If exists: click "Select all X conversations that match this search"
     try:
-        select_all_link = driver.find_element(By.CSS_SELECTOR, "span[role='link']")
-        if "Select all" in select_all_link.text:
-            select_all_link.click()
-            print("✅ Selected ALL matching spam conversations")
-            time.sleep(2)
-    except Exception:
-        print("ℹ️ Only emails on current page selected (no bulk-all link)")
+        results = service.users().messages().list(userId="me", q=query).execute()
+        messages = results.get("messages", [])
 
-    # Click Delete / Trash button
-    trash_btn = wait.until(
-        EC.element_to_be_clickable((By.CSS_SELECTOR, "div[aria-label='Delete']"))
-    )
-    trash_btn.click()
-    print("🗑️ Deletion triggered")
+        if not messages:
+            print("No matching emails found in inbox.")
+            return
 
-    time.sleep(3)
+        print(f"Found {len(messages)} matching emails.")
+        confirm = input("Are you sure you want to move them to Trash? (y/n): ").strip().lower()
+        if confirm != "y":
+            print("Cancelled. No emails were touched.")
+            return
 
-finally:
-    driver.quit()
+        for msg in messages:
+            msg_id = msg["id"]
+            service.users().messages().trash(userId="me", id=msg_id).execute()
+            print(f"Trashed message {msg_id}")
+
+        print("\nDone! All matched emails moved to Trash.")
+    except HttpError as err:
+        print(f"Error: {err}")
+
+if __name__ == "__main__":
+    trash_emails_by_sender_name()

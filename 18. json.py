@@ -1,21 +1,24 @@
+# dataset : config.json
 import json
 from datetime import datetime
 
+
 class JSONAutomation:
     """JSON 文件自動化處理類"""
+
     def __init__(self):
         self.data = None
 
     def read_json(self, filepath):
         """讀取 JSON 文件"""
-        with open(filepath, 'r', encoding='utf-8') as f:
+        with open(filepath, "r", encoding="utf-8") as f:
             self.data = json.load(f)
         return self.data
 
     def write_json(self, filepath, data=None, indent=2):
         """寫入 JSON 文件（美化格式）"""
         write_data = data if data is not None else self.data
-        with open(filepath, 'w', encoding='utf-8') as f:
+        with open(filepath, "w", encoding="utf-8") as f:
             json.dump(write_data, f, ensure_ascii=False, indent=indent)
         print(f"JSON 已保存: {filepath}")
 
@@ -37,17 +40,18 @@ class JSONAutomation:
             return
 
         import csv
+
         flat_data = []
         for item in data:
             flat_data.append(self._flatten_dict(item))
 
-        with open(csv_file, 'w', encoding='utf-8-sig', newline='') as f:
+        with open(csv_file, "w", encoding="utf-8-sig", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=flat_data[0].keys())
             writer.writeheader()
             writer.writerows(flat_data)
         print(f"已轉換為 CSV: {csv_file}")
 
-    def _flatten_dict(self, d, parent_key='', sep='_'):
+    def _flatten_dict(self, d, parent_key="", sep="_"):
         """扁平化嵌套字典，list保持原值不展開"""
         items = []
         for k, v in d.items():
@@ -93,25 +97,26 @@ class JSONAutomation:
     def search_json(self, data, key, value=None):
         """在 JSON 數據中搜索特定鍵或鍵值對"""
         results = []
+
         def _search(obj, path=""):
             if isinstance(obj, dict):
                 for k, v in obj.items():
                     current_path = f"{path}.{k}" if path else k
                     if k == key:
                         if value is None or v == value:
-                            results.append({
-                                'path': current_path,
-                                'value': v,
-                                'parent': obj
-                            })
+                            results.append(
+                                {"path": current_path, "value": v, "parent": obj}
+                            )
                     if isinstance(v, (dict, list)):
                         _search(v, current_path)
             elif isinstance(obj, list):
                 for i, item in enumerate(obj):
                     current_path = f"{path}[{i}]"
                     _search(item, current_path)
+
         _search(data)
         return results
+
 
 # 使用示例
 if __name__ == "__main__":
@@ -119,27 +124,23 @@ if __name__ == "__main__":
     # 讀取配置
     config = json_auto.read_json("config.json")
     print(f"數據庫主機: {config['database']['host']}")
+
     # 更新配置
     def update_config(cfg):
-        cfg['database']['port'] = 3307
-        cfg['version'] = '2.0'
-        cfg['last_updated'] = datetime.now().isoformat()
+        cfg["database"]["port"] = 3307
+        cfg["version"] = "2.0"
+        cfg["last_updated"] = datetime.now().isoformat()
         return cfg
+
     json_auto.update_json("config.json", update_config)
     # 嵌套 JSON 轉 CSV
     nested_data = [
         {
             "user": {
                 "name": "張三",
-                "contact": {
-                    "email": "zhang@example.com",
-                    "phone": "91234567"
-                }
+                "contact": {"email": "zhang@example.com", "phone": "91234567"},
             },
-            "orders": [
-                {"id": "001", "amount": 100},
-                {"id": "002", "amount": 200}
-            ]
+            "orders": [{"id": "001", "amount": 100}, {"id": "002", "amount": 200}],
         }
     ]
     json_auto.write_json("nested_data.json", nested_data)

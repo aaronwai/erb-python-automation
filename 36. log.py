@@ -1,3 +1,4 @@
+# work with access.log
 import re
 import gzip
 from pathlib import Path
@@ -9,14 +10,15 @@ from typing import List, Dict, Optional, Iterator
 
 class LogAnalyzer:
     """日誌分析類"""
+
     def __init__(self, log_dir="logs"):
         self.log_dir = Path(log_dir)
         self.patterns = {
             # 使用 [^"]* 避免引號破壞匹配
-            'apache': r'(\S+) \S+ \S+ \[(.*?)\] "([^"]*)" (\d{3}) (\S+) "([^"]*)" "([^"]*)"',
-            'nginx': r'(\S+) - - \[(.*?)\] "([^"]*)" (\d{3}) (\S+) "([^"]*)" "([^"]*)"',
-            'error': r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) \[(\w+)\] (.*)',
-            'custom': r'\[(.*?)\] \[(\w+)\] (.*)'
+            "apache": r'(\S+) \S+ \S+ \[(.*?)\] "([^"]*)" (\d{3}) (\S+) "([^"]*)" "([^"]*)"',
+            "nginx": r'(\S+) - - \[(.*?)\] "([^"]*)" (\d{3}) (\S+) "([^"]*)" "([^"]*)"',
+            "error": r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) \[(\w+)\] (.*)",
+            "custom": r"\[(.*?)\] \[(\w+)\] (.*)",
         }
 
     def _detect_log_type(self, path: Path) -> str:
@@ -24,18 +26,18 @@ class LogAnalyzer:
         name = path.name.lower()
         # 先按檔名粗篩
         guess = "custom"
-        if 'apache' in name or 'access' in name:
-            guess = 'apache'
-        elif 'nginx' in name:
-            guess = 'nginx'
-        elif 'error' in name:
-            guess = 'error'
+        if "apache" in name or "access" in name:
+            guess = "apache"
+        elif "nginx" in name:
+            guess = "nginx"
+        elif "error" in name:
+            guess = "error"
 
         # 讀前3行做驗證，修正猜測
         opener = gzip.open if path.suffix == ".gz" else open
         mode = "rt"
         try:
-            with opener(path, mode, encoding='utf-8', errors='ignore') as f:
+            with opener(path, mode, encoding="utf-8", errors="ignore") as f:
                 sample_lines = [f.readline() for _ in range(3)]
         except Exception:
             return guess
@@ -48,20 +50,20 @@ class LogAnalyzer:
                 return t
         return guess
 
-    def parse_log_file(self, filepath, log_type='auto') -> List[Dict]:
+    def parse_log_file(self, filepath, log_type="auto") -> List[Dict]:
         """解析日誌檔案，一次性載入所有結果"""
         path = Path(filepath)
-        if log_type == 'auto':
+        if log_type == "auto":
             log_type = self._detect_log_type(path)
 
-        opener = gzip.open if path.suffix == '.gz' else open
-        mode = 'rt'
+        opener = gzip.open if path.suffix == ".gz" else open
+        mode = "rt"
 
         entries: List[Dict] = []
         total_lines = 0
-        pattern = re.compile(self.patterns.get(log_type, self.patterns['custom']))
+        pattern = re.compile(self.patterns.get(log_type, self.patterns["custom"]))
 
-        with opener(path, mode, encoding='utf-8', errors='ignore') as f:
+        with opener(path, mode, encoding="utf-8", errors="ignore") as f:
             for line_num, line in enumerate(f, 1):
                 total_lines += 1
                 line = line.strip()
@@ -70,23 +72,23 @@ class LogAnalyzer:
                 match = pattern.match(line)
                 if match:
                     entry = self._parse_match(match, log_type)
-                    entry['line_number'] = line_num
-                    entry['raw'] = line
+                    entry["line_number"] = line_num
+                    entry["raw"] = line
                     entries.append(entry)
         matched = len(entries)
         failed = total_lines - matched
         print(f"解析完成: 總行 {total_lines}, 成功 {matched}, 失敗 {failed}")
         return entries
 
-    def parse_log_iter(self, filepath, log_type='auto') -> Iterator[Dict]:
+    def parse_log_iter(self, filepath, log_type="auto") -> Iterator[Dict]:
         """迭代器版本，逐行yield，適合超大日誌不佔記憶體"""
         path = Path(filepath)
-        if log_type == 'auto':
+        if log_type == "auto":
             log_type = self._detect_log_type(path)
-        opener = gzip.open if path.suffix == '.gz' else open
-        mode = 'rt'
-        pattern = re.compile(self.patterns.get(log_type, self.patterns['custom']))
-        with opener(path, mode, encoding='utf-8', errors='ignore') as f:
+        opener = gzip.open if path.suffix == ".gz" else open
+        mode = "rt"
+        pattern = re.compile(self.patterns.get(log_type, self.patterns["custom"]))
+        with opener(path, mode, encoding="utf-8", errors="ignore") as f:
             for line_num, line in enumerate(f, 1):
                 line = line.strip()
                 if not line:
@@ -94,77 +96,73 @@ class LogAnalyzer:
                 match = pattern.match(line)
                 if match:
                     entry = self._parse_match(match, log_type)
-                    entry['line_number'] = line_num
-                    entry['raw'] = line
+                    entry["line_number"] = line_num
+                    entry["raw"] = line
                     yield entry
 
     def _parse_match(self, match, log_type: str) -> Dict:
         groups = match.groups()
-        if log_type in ['apache', 'nginx']:
+        if log_type in ["apache", "nginx"]:
             size_str = groups[4]
             size = int(size_str) if size_str.isdigit() else 0
             return {
-                'ip': groups[0],
-                'timestamp': groups[1],
-                'request': groups[2],
-                'status_code': int(groups[3]) if groups[3].isdigit() else 0,
-                'size': size,
-                'referer': groups[5],
-                'user_agent': groups[6]
+                "ip": groups[0],
+                "timestamp": groups[1],
+                "request": groups[2],
+                "status_code": int(groups[3]) if groups[3].isdigit() else 0,
+                "size": size,
+                "referer": groups[5],
+                "user_agent": groups[6],
             }
-        elif log_type == 'error':
-            return {
-                'timestamp': groups[0],
-                'level': groups[1],
-                'message': groups[2]
-            }
+        elif log_type == "error":
+            return {"timestamp": groups[0], "level": groups[1], "message": groups[2]}
         else:
             return {
-                'timestamp': groups[0] if len(groups) > 0 else '',
-                'level': groups[1] if len(groups) > 1 else 'INFO',
-                'message': groups[2] if len(groups) > 2 else groups[-1]
+                "timestamp": groups[0] if len(groups) > 0 else "",
+                "level": groups[1] if len(groups) > 1 else "INFO",
+                "message": groups[2] if len(groups) > 2 else groups[-1],
             }
 
     def analyze_access_log(self, entries: List[Dict], top_n: int = 10) -> Dict:
         """分析訪問日誌，限制topN節省記憶體"""
         analysis = {
-            'total_requests': len(entries),
-            'unique_ips': set(),
-            'status_distribution': Counter(),
-            'hourly_distribution': Counter(),
-            'top_ips': Counter(),
-            'top_paths': Counter(),
-            'user_agents': Counter(),
-            'error_requests': []
+            "total_requests": len(entries),
+            "unique_ips": set(),
+            "status_distribution": Counter(),
+            "hourly_distribution": Counter(),
+            "top_ips": Counter(),
+            "top_paths": Counter(),
+            "user_agents": Counter(),
+            "error_requests": [],
         }
         for entry in entries:
-            ip = entry.get('ip', 'unknown')
-            analysis['unique_ips'].add(ip)
-            analysis['top_ips'][ip] += 1
+            ip = entry.get("ip", "unknown")
+            analysis["unique_ips"].add(ip)
+            analysis["top_ips"][ip] += 1
 
-            status = entry.get('status_code', 0)
-            analysis['status_distribution'][status] += 1
+            status = entry.get("status_code", 0)
+            analysis["status_distribution"][status] += 1
             if status >= 400:
-                analysis['error_requests'].append(entry)
+                analysis["error_requests"].append(entry)
 
-            ts = entry.get('timestamp', '')
+            ts = entry.get("timestamp", "")
             hour = self._extract_hour(ts)
             if hour is not None:
-                analysis['hourly_distribution'][hour] += 1
+                analysis["hourly_distribution"][hour] += 1
 
-            req = entry.get('request', '')
+            req = entry.get("request", "")
             path = self._extract_path(req)
             if path:
-                analysis['top_paths'][path] += 1
+                analysis["top_paths"][path] += 1
 
-            ua = entry.get('user_agent', '')
-            analysis['user_agents'][ua] += 1
+            ua = entry.get("user_agent", "")
+            analysis["user_agents"][ua] += 1
 
-        analysis['unique_ips'] = len(analysis['unique_ips'])
+        analysis["unique_ips"] = len(analysis["unique_ips"])
         total = max(len(entries), 1)
-        analysis['error_rate'] = len(analysis['error_requests']) / total
-        analysis['avg_requests_per_ip'] = len(entries) / max(analysis['unique_ips'], 1)
-        analysis['top_n'] = top_n
+        analysis["error_rate"] = len(analysis["error_requests"]) / total
+        analysis["avg_requests_per_ip"] = len(entries) / max(analysis["unique_ips"], 1)
+        analysis["top_n"] = top_n
         return analysis
 
     def _extract_hour(self, timestamp: str) -> Optional[int]:
@@ -173,13 +171,13 @@ class LogAnalyzer:
             return None
         # Apache access log format: 02/Jan/2025:14:30:00 +0800
         try:
-            dt = datetime.strptime(timestamp, '%d/%b/%Y:%H:%M:%S %z')
+            dt = datetime.strptime(timestamp, "%d/%b/%Y:%H:%M:%S %z")
             return dt.hour
         except ValueError:
             pass
         # Error log format: 2025-05-20 10:22:11
         try:
-            dt = datetime.strptime(timestamp, '%Y-%m-%d %H:%M:%S')
+            dt = datetime.strptime(timestamp, "%Y-%m-%d %H:%M:%S")
             return dt.hour
         except ValueError:
             return None
@@ -190,7 +188,9 @@ class LogAnalyzer:
             return parts[1]
         return request
 
-    def generate_access_report(self, analysis: Dict, output_file: str = "access_report.html"):
+    def generate_access_report(
+        self, analysis: Dict, output_file: str = "access_report.html"
+    ):
         top_n = analysis.get("top_n", 10)
         html = f"""
         <!DOCTYPE html>
@@ -216,23 +216,23 @@ class LogAnalyzer:
             <p>生成時間: {datetime.now().isoformat()}</p>
             <h2>關鍵指標</h2>
             <div class="metric">
-                <div class="metric-value">{analysis['total_requests']}</div>
+                <div class="metric-value">{analysis["total_requests"]}</div>
                 <div class="metric-label">總請求數</div>
             </div>
             <div class="metric">
-                <div class="metric-value">{analysis['unique_ips']}</div>
+                <div class="metric-value">{analysis["unique_ips"]}</div>
                 <div class="metric-label">獨立 IP</div>
             </div>
             <div class="metric">
-                <div class="metric-value">{analysis['error_rate']:.2%}</div>
+                <div class="metric-value">{analysis["error_rate"]:.2%}</div>
                 <div class="metric-label">錯誤率</div>
             </div>
             <h2>狀態碼分佈</h2>
             <table>
                 <tr><th>狀態碼</th><th>數量</th><th>佔比</th></tr>
         """
-        total_req = max(analysis['total_requests'],1)
-        for status, count in analysis['status_distribution'].most_common():
+        total_req = max(analysis["total_requests"], 1)
+        for status, count in analysis["status_distribution"].most_common():
             pct = count / total_req * 100
             html += f"<tr><td>{status}</td><td>{count}</td><td>{pct:.2f}%</td></tr>"
 
@@ -242,7 +242,7 @@ class LogAnalyzer:
             <table>
                 <tr><th>IP 地址</th><th>請求數</th></tr>
         """
-        for ip, cnt in analysis['top_ips'].most_common(top_n):
+        for ip, cnt in analysis["top_ips"].most_common(top_n):
             html += f"<tr><td>{ip}</td><td>{cnt}</td></tr>"
 
         html += """
@@ -251,7 +251,7 @@ class LogAnalyzer:
             <table>
                 <tr><th>路徑</th><th>請求數</th></tr>
         """
-        for path, cnt in analysis['top_paths'].most_common(top_n):
+        for path, cnt in analysis["top_paths"].most_common(top_n):
             html += f"<tr><td>{path}</td><td>{cnt}</td></tr>"
 
         html += """
@@ -260,7 +260,7 @@ class LogAnalyzer:
             <table>
                 <tr><th>小時</th><th>請求數</th></tr>
         """
-        for hour, cnt in sorted(analysis['hourly_distribution'].items()):
+        for hour, cnt in sorted(analysis["hourly_distribution"].items()):
             html += f"<tr><td>{hour}</td><td>{cnt}</td></tr>"
 
         html += """
@@ -268,11 +268,11 @@ class LogAnalyzer:
         </body>
         </html>
         """
-        with open(output_file, 'w', encoding='utf-8') as f:
+        with open(output_file, "w", encoding="utf-8") as f:
             f.write(html)
         print(f"HTML報告已生成: {output_file}")
 
-    def export_json(self, analysis:Dict, output_file="log_analysis.json"):
+    def export_json(self, analysis: Dict, output_file="log_analysis.json"):
         """匯出JSON格式分析結果"""
         serializable = {
             "total_requests": analysis["total_requests"],
@@ -280,8 +280,10 @@ class LogAnalyzer:
             "error_rate": analysis["error_rate"],
             "status_distribution": dict(analysis["status_distribution"]),
             "hourly_distribution": dict(analysis["hourly_distribution"]),
-            "top_ips": dict(analysis["top_ips"].most_common(analysis.get("top_n",10))),
-            "top_paths": dict(analysis["top_paths"].most_common(analysis.get("top_n",10)))
+            "top_ips": dict(analysis["top_ips"].most_common(analysis.get("top_n", 10))),
+            "top_paths": dict(
+                analysis["top_paths"].most_common(analysis.get("top_n", 10))
+            ),
         }
         with open(output_file, "w", encoding="utf-8") as f:
             json.dump(serializable, f, ensure_ascii=False, indent=2)
@@ -311,7 +313,7 @@ class LogAnalyzer:
 # 使用示例
 if __name__ == "__main__":
     analyzer = LogAnalyzer("logs")
-    entries = analyzer.parse_log_file("access.log", log_type='apache')
+    entries = analyzer.parse_log_file("access.log", log_type="apache")
     analysis = analyzer.analyze_access_log(entries, top_n=10)
 
     print(f"\n分析結果:")

@@ -1,0 +1,67 @@
+============================================================
+數據分析報告
+============================================================
+數據源: customers_transformed.json
+生成時間: 2026-11-09T16:53:06.526409
+總記錄數: 20
+總欄位數: 7
+
+欄位信息:
+  - name: str
+  - email: str
+  - phone: str
+  - created_date: str
+  - year: int64
+  - month: int64
+  - domain: str
+
+數值統計:
+         year      month
+count    20.0  20.000000
+mean   2025.0   5.700000
+std       0.0   3.278318
+min    2025.0   1.000000
+25%    2025.0   3.000000
+50%    2025.0   5.500000
+75%    2025.0   8.000000
+max    2025.0  12.000000
+
+類別統計:
+
+name - 唯一值: 20
+name
+Ava Chen        1
+Liam Wong       1
+Olivia Patel    1
+Noah Lee        1
+Emma Garcia     1
+
+email - 唯一值: 20
+email
+ava.chen@example.com        1
+liam.wong@example.com       1
+olivia.patel@example.com    1
+noah.lee@example.com        1
+emma.garcia@example.com     1
+
+phone - 唯一值: 19
+phone
+               2
+91230001       1
+91230002       1
+91230003       1
+85291230004    1
+
+created_date - 唯一值: 20
+created_date
+2025-01-05T00:00:00    1
+2025-01-12T00:00:00    1
+2025-02-03T00:00:00    1
+2025-02-18T00:00:00    1
+2025-03-09T00:00:00    1
+
+domain - 唯一值: 3
+domain
+example.com    12
+example.org     4
+example.net     4

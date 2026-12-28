@@ -1,0 +1,13 @@
+﻿employee_id,fname,lname,emp_id,manager,office
+1,John,Smith,1,張三,TST
+2,Jane,Doe,2,李四,Northern
+3,Mike,Chen,3,王五,KowloonCity
+4,David,Wang,4,張偉,NorthPoint
+5,Emily,Lin,5,陳美玲,Central
+6,Kevin,Huang,6,林志明,WanChi
+7,Grace,Wu,7,黃小雅,KowllonBay
+8,Alice,Chang,8,張雅婷,TaiPo
+9,Brian,Wu,9,吳俊傑,TuenMun
+10,Chloe,Liu,10,劉若英,Southern
+11,Tony,Leung,11,張國榮,KwuanTong
+12,Greg,Hsu,12,許光漢,MeiFoo

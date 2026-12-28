@@ -1,0 +1,1 @@
+Explain in simple terms what an API is. Keep the answer under 100 words.

@@ -7,6 +7,7 @@ from email import encoders
 from pathlib import Path
 from datetime import datetime
 
+
 class EmailAutomation:
     """電子郵件自動化類"""
 
@@ -19,33 +20,31 @@ class EmailAutomation:
     def send_simple_email(self, to_email, subject, body):
         """發送純文本郵件"""
         msg = MIMEMultipart()
-        msg['From'] = self.username
-        msg['To'] = to_email
-        msg['Subject'] = subject
+        msg["From"] = self.username
+        msg["To"] = to_email
+        msg["Subject"] = subject
 
-        msg.attach(MIMEText(body, 'plain', 'utf-8'))
+        msg.attach(MIMEText(body, "plain", "utf-8"))
 
         self._send(msg, to_email)
 
-    def send_html_email(self, to_email, subject, html_content,
-                        text_content=None):
+    def send_html_email(self, to_email, subject, html_content, text_content=None):
         """發送 HTML 格式郵件"""
-        msg = MIMEMultipart('alternative')
-        msg['From'] = self.username
-        msg['To'] = to_email
-        msg['Subject'] = subject
+        msg = MIMEMultipart("alternative")
+        msg["From"] = self.username
+        msg["To"] = to_email
+        msg["Subject"] = subject
 
         # 同時添加純文本版本（兼容性）
         if text_content is None:
             text_content = "請使用支持 HTML 的郵件客戶端查看此郵件。"
 
-        msg.attach(MIMEText(text_content, 'plain', 'utf-8'))
-        msg.attach(MIMEText(html_content, 'html', 'utf-8'))
+        msg.attach(MIMEText(text_content, "plain", "utf-8"))
+        msg.attach(MIMEText(html_content, "html", "utf-8"))
 
         self._send(msg, to_email)
 
-    def send_email_with_attachment(self, to_email, subject, body,
-                                   attachments):
+    def send_email_with_attachment(self, to_email, subject, body, attachments):
         """
         發送帶附件的郵件
 
@@ -53,11 +52,11 @@ class EmailAutomation:
             attachments: 文件路徑列表或 (文件名, 文件路徑) 元組列表
         """
         msg = MIMEMultipart()
-        msg['From'] = self.username
-        msg['To'] = to_email
-        msg['Subject'] = subject
+        msg["From"] = self.username
+        msg["To"] = to_email
+        msg["Subject"] = subject
 
-        msg.attach(MIMEText(body, 'plain', 'utf-8'))
+        msg.attach(MIMEText(body, "plain", "utf-8"))
 
         # 添加附件
         for attachment in attachments:
@@ -79,28 +78,25 @@ class EmailAutomation:
         if filename is None:
             filename = path.name
 
-        # 處理中文文件名
-        from email.header import Header
-        encoded_filename = Header(filename, 'utf-8').encode()
-
         # 根據文件類型選擇 MIME 類型
         import mimetypes
+
         mime_type, _ = mimetypes.guess_type(str(path))
 
         if mime_type:
-            main_type, sub_type = mime_type.split('/')
+            main_type, sub_type = mime_type.split("/")
         else:
-            main_type, sub_type = 'application', 'octet-stream'
+            main_type, sub_type = "application", "octet-stream"
 
-        with open(path, 'rb') as f:
+        with open(path, "rb") as f:
             attachment = MIMEBase(main_type, sub_type)
             attachment.set_payload(f.read())
 
         encoders.encode_base64(attachment)
 
+        # RFC 2231 編碼，中文檔名在 Gmail 等客戶端可正確顯示
         attachment.add_header(
-            'Content-Disposition',
-            f'attachment; filename="{encoded_filename}"'
+            "Content-Disposition", "attachment", filename=("utf-8", "", filename)
         )
 
         return attachment
@@ -109,15 +105,15 @@ class EmailAutomation:
         """執行發送"""
         context = ssl.create_default_context()
 
-        with smtplib.SMTP_SSL(self.smtp_server, self.smtp_port,
-                              context=context) as server:
+        with smtplib.SMTP_SSL(
+            self.smtp_server, self.smtp_port, context=context
+        ) as server:
             server.login(self.username, self.password)
             server.sendmail(self.username, to_email, msg.as_string())
 
         print(f"郵件已發送至: {to_email}")
 
-    def send_batch_emails(self, recipients, template_func,
-                          use_threading=False):
+    def send_batch_emails(self, recipients, template_func, use_threading=False):
         """
         批量發送個性化郵件
 
@@ -136,9 +132,7 @@ class EmailAutomation:
                 futures = []
                 for recipient in recipients:
                     future = executor.submit(
-                        self._send_single_email,
-                        recipient,
-                        template_func
+                        self._send_single_email, recipient, template_func
                     )
                     futures.append((recipient, future))
 
@@ -172,26 +166,27 @@ class EmailAutomation:
         """發送單封郵件"""
         try:
             subject, body = template_func(recipient)
-            self.send_simple_email(recipient['email'], subject, body)
+            self.send_simple_email(recipient["email"], subject, body)
             return True
         except Exception as e:
             print(f"發送異常: {str(e)}")
             return False
+
 
 # 使用示例
 if __name__ == "__main__":
     email = EmailAutomation(
         smtp_server="smtp.gmail.com",
         smtp_port=465,
-        username="your_email@gmail.com",
-        password="your_app_password"  # 需使用應用程式密碼
+        username="home.lung.wai@gmail.com",
+        password="fsroccauqytzhsph",  # 需使用應用程式密碼
     )
 
     # 發送簡單郵件
     email.send_simple_email(
-        to_email="recipient@example.com",
+        to_email="aaron.lung.wai@gmail.com",
         subject="自動化測試郵件",
-        body="這是由 Python 自動化腳本發送的郵件。"
+        body="這是由 Python 自動化腳本發送的郵件。",
     )
 
     # 發送 HTML 郵件
@@ -211,43 +206,55 @@ if __name__ == "__main__":
     """
 
     email.send_html_email(
-        to_email="recipient@example.com",
+        to_email="aaron.lung.wai@gmail.com",
         subject="HTML 測試郵件",
-        html_content=html_content
+        html_content=html_content,
     )
 
     # 發送帶附件的郵件
     email.send_email_with_attachment(
-        to_email="recipient@example.com",
+        to_email="aaron.lung.wai@gmail.com",
         subject="月度報告",
         body="請查閱附件中的月度報告。",
         attachments=[
             "reports/monthly_report.xlsx",
-            ("備註.txt", "notes/important_notes.txt")
-        ]
+            ("備註.txt", "notes/important_notes.txt"),
+        ],
     )
 
     # 批量發送個性化郵件
     customers = [
-        {"name": "張先生", "email": "zhang@example.com",
-         "order_id": "ORD001", "amount": 1500},
-        {"name": "李女士", "email": "li@example.com",
-         "order_id": "ORD002", "amount": 2800},
-        {"name": "王小姐", "email": "wang@example.com",
-         "order_id": "ORD003", "amount": 950},
+        {
+            "name": "張先生",
+            "email": "aaron.lung.wai@gmail.com",
+            "order_id": "ORD001",
+            "amount": 1500,
+        },
+        # {
+        #     "name": "李女士",
+        #     "email": "li@example.com",
+        #     "order_id": "ORD002",
+        #     "amount": 2800,
+        # },
+        # {
+        #     "name": "王小姐",
+        #     "email": "wang@example.com",
+        #     "order_id": "ORD003",
+        #     "amount": 950,
+        # },
     ]
 
     def generate_invoice_email(customer):
         subject = f"訂單確認 - {customer['order_id']}"
         body = f"""
-尊敬的 {customer['name']}，
+尊敬的 {customer["name"]}，
 
 感謝您的訂購！
 
 訂單詳情：
-- 訂單編號: {customer['order_id']}
-- 訂單金額: HK$ {customer['amount']}
-- 訂單日期: {datetime.now().strftime('%Y-%m-%d')}
+- 訂單編號: {customer["order_id"]}
+- 訂單金額: HK$ {customer["amount"]}
+- 訂單日期: {datetime.now().strftime("%Y-%m-%d")}
 
 如有問題請聯繫客服。
 
